@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleDesk | Employee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div><strong>PeopleDesk</strong><small>WORKPLACE SUITE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="employees"><span>♙</span> Employees</button>
+        <button class="nav-link" data-page="attendance"><span>◷</span> Attendance</button>
+        <button class="nav-link" data-page="leaves"><span>▤</span> Leave requests <b class="nav-count" id="leaveNavCount">0</b></button>
+        <button class="nav-link" data-page="departments"><span>▥</span> Departments</button>
+        <button class="nav-link" data-page="payroll"><span>₹</span> Payroll</button>
+        <button class="nav-link" data-page="performance"><span>☆</span> Performance</button>
+        <button class="nav-link" data-page="notices"><span>▧</span> Notice board</button>
+        <button class="nav-link" data-page="reports"><span>▨</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>People first.</strong><p>Keep your workplace organised and your team connected.</p></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="admin-mini"><div class="avatar purple">AD</div><div><strong>Admin User</strong><small>Administrator</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="today-chip" id="todayDate"></div>
+          <button class="icon-button" id="quickNotice" title="Add notice">＋</button>
+          <div class="avatar purple">AD</div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Good morning, Admin <span>✦</span></h1><p class="muted">Here’s what’s happening across your workplace today.</p></div>
+          <button class="btn btn-primary" data-open-employee>＋ Add employee</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total employees</span><span class="stat-icon blue-bg">♙</span></div><strong id="statEmployees">0</strong><small><i class="dot blue-dot"></i> In your organisation</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green-bg">✓</span></div><strong id="statPresent">0</strong><small><i class="dot green-dot"></i> Marked present</small></article>
+          <article class="stat-card"><div class="stat-top"><span>On leave</span><span class="stat-icon orange-bg">◷</span></div><strong id="statLeave">0</strong><small><i class="dot orange-dot"></i> Approved today</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Departments</span><span class="stat-icon violet-bg">▥</span></div><strong id="statDepartments">0</strong><small><i class="dot violet-dot"></i> Active teams</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Attendance overview</h2><p class="muted">Today's attendance status</p></div><button class="text-button" data-goto="attendance">View details ↗</button></div>
+            <div class="attendance-summary"><div class="donut" id="attendanceDonut"><div><strong id="attendancePercent">0%</strong><small>Attendance</small></div></div><div class="legend-list"><div><i class="dot green-dot"></i><span>Present</span><strong id="legendPresent">0</strong></div><div><i class="dot orange-dot"></i><span>On leave</span><strong id="legendLeave">0</strong></div><div><i class="dot red-dot"></i><span>Absent / not marked</span><strong id="legendAbsent">0</strong></div></div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Department overview</h2><p class="muted">Team distribution</p></div><button class="text-button" data-goto="departments">View all ↗</button></div>
+            <div id="departmentBars" class="bar-list"></div>
+          </article>
+        </div>
+        <div class="dashboard-grid lower-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Recent employees</h2><p class="muted">Latest team members added</p></div><button class="text-button" data-goto="employees">View all ↗</button></div>
+            <div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>JOINED</th><th>STATUS</th></tr></thead><tbody id="recentEmployees"></tbody></table></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Latest notices</h2><button class="text-button" data-goto="notices">View all ↗</button></div></div>
+            <div id="dashboardNotices" class="notice-preview-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-employees">
+        <div class="page-heading"><div><p class="eyebrow">PEOPLE DIRECTORY</p><h1>Employees</h1><p class="muted">Manage your team, employee profiles and work information.</p></div><button class="btn btn-primary" data-open-employee>＋ Add employee</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="employeeSearch" placeholder="Search by name, ID or email..."></div><select id="departmentFilter"><option value="">All departments</option></select><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>On leave</option><option>Inactive</option></select></div>
+        <div class="panel"><div class="panel-heading"><div><h2>All employees <span class="count-pill" id="employeeCount">0</span></h2><p class="muted">Employee records stored in this browser.</p></div></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>EMPLOYEE ID</th><th>DEPARTMENT</th><th>DESIGNATION</th><th>JOINING DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="employeeTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-attendance">
+        <div class="page-heading"><div><p class="eyebrow">DAILY RECORDS</p><h1>Attendance</h1><p class="muted">Record and review daily employee attendance.</p></div><div class="heading-actions"><input type="date" id="attendanceDate" class="date-input"><button class="btn btn-primary" id="saveAttendance">Save attendance</button></div></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>Present</span><strong id="attPresent">0</strong></article><article class="stat-card"><span>Absent</span><strong id="attAbsent">0</strong></article><article class="stat-card"><span>Late</span><strong id="attLate">0</strong></article><article class="stat-card"><span>On leave</span><strong id="attLeave">0</strong></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Mark attendance</h2><p class="muted">Choose a status for each employee.</p></div><div class="search-box small-search"><span>⌕</span><input id="attendanceSearch" placeholder="Find employee..."></div></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>DATE</th><th>ATTENDANCE STATUS</th></tr></thead><tbody id="attendanceTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-leaves">
+        <div class="page-heading"><div><p class="eyebrow">TIME OFF</p><h1>Leave requests</h1><p class="muted">Review employee leave applications and update their status.</p></div><button class="btn btn-primary" id="addLeaveBtn">＋ New request</button></div>
+        <div class="toolbar"><select id="leaveStatusFilter"><option value="">All requests</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>LEAVE TYPE</th><th>FROM</th><th>TO</th><th>REASON</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="leaveTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-departments">
+        <div class="page-heading"><div><p class="eyebrow">ORGANISATION</p><h1>Departments</h1><p class="muted">Organise employees into teams and departments.</p></div><button class="btn btn-primary" id="addDepartmentBtn">＋ Add department</button></div>
+        <div class="department-grid" id="departmentCards"></div>
+      </section>
+
+      <section class="page" id="page-payroll">
+        <div class="page-heading"><div><p class="eyebrow">COMPENSATION</p><h1>Payroll</h1><p class="muted">Maintain sample monthly salary records and calculations.</p></div><button class="btn btn-primary" id="addPayrollBtn">＋ Add salary record</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>Employees with records</span><strong id="payrollCount">0</strong></article><article class="stat-card"><span>Monthly net payroll</span><strong id="payrollTotal">₹0</strong></article><article class="stat-card"><span>Average net salary</span><strong id="payrollAverage">₹0</strong></article><article class="stat-card"><span>Payroll period</span><strong class="period-value" id="payrollPeriod">This month</strong></article></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>BASIC SALARY</th><th>ALLOWANCES</th><th>DEDUCTIONS</th><th>NET SALARY</th><th>ACTIONS</th></tr></thead><tbody id="payrollTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-performance">
+        <div class="page-heading"><div><p class="eyebrow">TEAM DEVELOPMENT</p><h1>Performance</h1><p class="muted">Record employee reviews and manager feedback.</p></div><button class="btn btn-primary" id="addReviewBtn">＋ Add review</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>REVIEW PERIOD</th><th>RATING</th><th>MANAGER FEEDBACK</th><th>ACTIONS</th></tr></thead><tbody id="performanceTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-notices">
+        <div class="page-heading"><div><p class="eyebrow">COMMUNICATION</p><h1>Notice board</h1><p class="muted">Share announcements, reminders and office updates.</p></div><button class="btn btn-primary" id="addNoticeBtn">＋ Add notice</button></div>
+        <div class="notice-grid" id="noticeGrid"></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Reports & analytics</h1><p class="muted">A quick summary of your sample organisation data.</p></div><button class="btn btn-secondary" id="printReport">Print report</button></div>
+        <div class="stats-grid"><article class="stat-card"><span>Total employees</span><strong id="reportEmployees">0</strong></article><article class="stat-card"><span>Departments</span><strong id="reportDepartments">0</strong></article><article class="stat-card"><span>Leave requests</span><strong id="reportLeaves">0</strong></article><article class="stat-card"><span>Performance reviews</span><strong id="reportReviews">0</strong></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><h2>Department headcount</h2></div><div id="reportDepartmentBars" class="bar-list"></div></article><article class="panel"><div class="panel-heading"><h2>Employee status</h2></div><div id="statusReport" class="report-status-list"></div></article></div>
+        <div class="panel report-note"><strong>About these reports</strong><p class="muted">This is a frontend demonstration. Data is saved in your browser using LocalStorage. It is not connected to a live HR or payroll database.</p></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="muted">Manage the demo workspace and local data.</p></div></div>
+        <div class="settings-grid"><article class="panel settings-card"><h2>Workspace profile</h2><label>Organisation name<input id="companyName" value="PeopleDesk Demo Company"></label><label>Admin display name<input id="adminName" value="Admin User"></label><button class="btn btn-primary" id="saveSettings">Save settings</button></article><article class="panel settings-card"><h2>Demo data</h2><p class="muted">Reset the browser data to the original sample employees, departments and notices.</p><button class="btn btn-danger" id="resetData">Reset demo data</button><p class="tiny muted">Resetting replaces all changes made in this browser.</p></article></div>
+      </section>
+      <footer class="footer">PeopleDesk <span>•</span> Employee Management System <span>•</span> Frontend learning project</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">PEOPLEDESK FORM</p><h2 id="modalTitle">Add employee</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Save record</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
